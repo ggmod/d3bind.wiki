@@ -102,3 +102,16 @@ selection.bindRedraw(model.$visible, function(visible) {
      }
 });
 ```
+
+## Input binding
+
+It's also possible to bind an input element's value. Unlike all the other bindings - which propagate changes one way only, from model to view -, this one actually implements two-way binding: when the model changes, the input element is updated, and when the user types into the input, the model gets updated.
+
+```javascript
+var model = d3bind.observable({ myValue: 'test' });
+
+view.append('input').attr('type', 'text').bindInput(model.$myValue);
+view.append('div').bindText(model.$myValue);
+```
+
+The bindInput function works with all kinds of input types, including text, number and checkbox. If you don't want to use this immediate two-way binding, you can just resort to using `.bindProperty('value', model.$myValue)` and listening to the input element's DOM events with the `selection.on(..)` function of d3.js.
