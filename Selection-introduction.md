@@ -27,3 +27,13 @@ d3bind.select('body').append('div')
 If you remove a selection with the ```selection.remove()``` function, then the selection and all of its descendants in the DOM tree will automatically unsubscribe from all of their bindings. This way you don't have to worry about memory leaks, where the DOM elements removed from the document would still react to changes in the model. (This works even if you remove at the end of a transition with the ```transition.remove()``` function.)
 
 But if you want to manually manage to subscribtions of the view elements, then you can use ```selection.remove(true)``` to remove the view elements without removing the bindings. And then later you can manually remove the bindings by calling ```selection.unbindAll()``` or just a single binding by calling for example ```selection.unbindText()```.
+
+## Bind functions
+
+The bind functions available are the following:
+```
+.bindText(observable, [converter, [transition]])
+.bindText(observable, [converter, [transition]])
+.bindText(observable, [converter, [transition]])
+.bindText(observable, [converter, [transition]])
+.bindText(observable, [converter, [transition]])
