@@ -1,6 +1,6 @@
 #Selection bindings
 
-D3bind extends the d3.js selections in a way that enables you to bind observables to the view elements. 
+D3bind extends the d3.js selections in a way that enables you to bind observables to the view elements. Every time the observable model changes, it automatically updates the view elements.
 
 ```javascript
 var model = d3bind.observable({ myValue: 'bar' });
@@ -56,3 +56,49 @@ It's possible to combine observable bindings with transitions. This way every ti
 If you remove a selection with the ```selection.remove()``` function, then the selection and all of its descendants in the DOM tree will automatically unsubscribe from all of their bindings. This way you don't have to worry about memory leaks, where the DOM elements removed from the document would still react to changes in the model. (This works even if you remove at the end of a transition with the ```transition.remove()``` function.)
 
 But if you want to manually manage to subscribtions of the view elements, then you can use ```selection.remove(true)``` to remove the view elements without removing the bindings. And then later you can manually remove the bindings by calling ```selection.unbindAll()``` or just a single binding by calling for example ```selection.unbindText()```.
+
+## Custom bind functions
+
+There are a few special bind functions, that can be used to apply custom changes to the view element:
+```
+.bind(observable, handler)
+.bindCall(observable, handler, [transition])
+.bindRedraw(observable, handler)
+```
+The observable parameter in each case is an object or array of objects implementing the Observable interface.
+
+##### .bind(observable, handler)
+
+The handler of the ```.bind()``` function takes the current values of the observable(s) as its input, like a converter, but it applies the needed changes to the selection manually. For example, it can be used to run a transition only if certain conditions are met:
+```javascript
+.bind(model.$x, function(x) {
+    if (skipAnimation) {
+        this.attr("x", x);
+    } else {
+        this.transition().duration(750).attr("x", x);
+    }
+})
+```
+##### .bindCall(observable, handler, [transition])
+
+The ```.bindCall()``` function applies the handler function to the selection every time the observable model changes. Usually the handler function is something that you would use repeatedly with the ```selection.call()``` function of d3.js. 
+For example:
+```javascript
+
+var x = d3bind.scale.linear().domain([0,1]).range([0, 300]);
+var xAxis = d3.svg.axis().scale(x);
+svg.append("g").bindCall(x.$domain, xAxis);
+
+x.domain([0,2]); // applies xAxis to the <g> element again
+```
+
+##### .bindRedraw(observable, handler)
+
+Every time the observed model value changes, the ```.bindRedraw()``` function removes the current children of the selection, and then runs the handler to rerender the contents of the view element. The input of the handler function is the current value or values of the observable parameter. The handler should contain append or insert calls on the selection, to redraw the contents. 
+```javascript
+selection.bindRedraw(model.$visible, function(visible) {
+     if (visible) {
+         this.append('div').bindText(model.$message);
+     }
+});
+```
