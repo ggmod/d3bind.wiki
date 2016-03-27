@@ -33,7 +33,8 @@ But if you want to manually manage to subscribtions of the view elements, then y
 The bind functions available are the following:
 ```
 .bindText(observable, [converter, [transition]])
-.bindText(observable, [converter, [transition]])
-.bindText(observable, [converter, [transition]])
-.bindText(observable, [converter, [transition]])
-.bindText(observable, [converter, [transition]])
+.bindHtml(observable, [converter])
+.bindClassed(className, observable, [converter])
+.bindStyle(styleName, observable, [converter, [transition]])
+.bindAttr(attrName, observable, [converter, [transition]])
+.bindProperty(propertyName, observable, [converter])
