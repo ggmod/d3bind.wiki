@@ -116,7 +116,18 @@ array.subscribe({
 array.set(1, 10); // item changed from 2 to 10 at index 1
 ```
 
-Aside from the insert/remove/replace events, the observable array also has some other observable fields, like the ```$length``` property, that implements the ```Observable<number>``` interface, or the ```$index(index)``` function, that subscribes to the changes at the given index of the array (this one implements the Observable interface too).
+Aside from the insert/remove/replace events, the observable array also has some observable fields, all of which implement the Observable interface:
+- ```$length```: implements the ```Observable<number>``` interface, subscribes to changes of the array's length
+- ```$index(index)``` function, that subscribes to the changes at the given index of the array
+- ```$all()``` - subscribes to all the insert/remove events, but using the Observable interface instead of the array's change handlers
+- ```$all(accessor)``` subscribes to an observable of each array item, for example, if the array contains observable objects with a name property, then ```$all(item => item.$name)``` will be triggered if any of the names change.
+
+You can initialize an observable array by binding it to another one, this way the second array will always get updated when the original changes:
+```javascript
+var a1 = new d3bind.ObservableArray([1, 2, 3]);
+var a2 = d3bind.ObservableArray.bindTo(a1, item => item * item); // a2 is [1, 4, 9]
+a1.push(4); // a2 is [1, 4, 9, 16]
+```
 
 Similiarly to the ObservableValue, the array can be imported from the global d3bind object or with the module syntax:
 
@@ -130,6 +141,8 @@ var array = new ObservableArray([1,2,3]);
 ## Observable Set, Map
 
 There is also on ObservableSet and an ObservableMap based on the API-s of the ES6 collections, but they are implemented using ES5, so only string or number values work as keys.
+
+They behave similarly to the ObservableArray, and have most of the same features. You can listen to collection's length on the observable `$size` property, subscribe to all the items with `$äll(..)`, or to a given key with `$has(item)` (on ObservableSet) or `$key(key)` (on ObservableMap). You can also initialize a set or a map with binding to an observable array. 
 
 ## Deep observable hierarchy
 
