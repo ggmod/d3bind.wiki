@@ -8,7 +8,7 @@ d3bind.select('body').append('div').bindText(model.$myValue); // <div>bar</div>
 model.myValue = 'foo';  // <div>foo</div>
 ```
 
-The selection returned by ```d3bind.select``` is a simple d3.js selection with additional bind methods. The bind methods accept anything that implements the Observable interface (see [[Observables|Observables introduction]]) , for example the properties of observable objects, ObservableValue instances, the $length property of an ObservableArray.
+The selection returned by ```d3bind.select``` is a simple d3.js selection with additional bind methods. The bind methods accept anything that implements the Observable interface (see [[Observables|Observables]]) , for example the properties of observable objects, ObservableValue instances, the $length property of an ObservableArray.
 
 ## Bind functions
 
