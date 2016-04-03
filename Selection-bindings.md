@@ -115,3 +115,12 @@ view.append('div').bindText(model.$myValue);
 ```
 
 The bindInput function works with all kinds of input types, including text, number and checkbox. If you don't want to use this immediate two-way binding, you can just resort to using `.bindProperty('value', model.$myValue)` and listening to the input element's DOM events with the `selection.on(..)` function of d3.js.
+
+## d3.js selections
+
+For the binding functions to be present on a selection, you usually need to create the root of the selection with `d3bind.select(..)` or `d3bind.selectAll(..)`. But it is also possible to take an existing d3.js selection, and extend it with the binding methods using `d3bind.wrap`:
+
+```javascript
+var sel = d3bind.wrap(d3.select('#stuff'));
+sel.bindText(model.$name);
+```
