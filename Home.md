@@ -3,6 +3,7 @@ D3bind is a library that brings model-view separation and observables to d3.js.
 For a quick introduction, read the <b>wiki</b> pages:
 - [[Observables]]
 - [[Selection bindings]]
+- [[Logging]]
 
 And check out the <b>examples</b>:
 [code](https://github.com/ggmod/d3bind-demo), [demo](https://ggmod.github.io/d3bind-demo)
